@@ -1,8 +1,8 @@
 const express = require('express');
 const sqlite3 = require('sqlite3').verbose();
-
 const app = express();
 const db = new sqlite3.Database('estoque.db');
+const porta = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static('public'));
@@ -98,6 +98,6 @@ app.put('/saida/:id', (req, res) => {
     );
 });
 
-app.listen(3000, () => {
-    console.log('Servidor rodando na porta 3000');
+app.listen(porta, '0.0.0.0', () => {
+    console.log('Servidor rodando na porta ' + porta);
 });
